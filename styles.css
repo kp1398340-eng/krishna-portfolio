@@ -296,8 +296,8 @@ textarea {
 }
 
 .icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -305,6 +305,9 @@ textarea {
   place-items: center;
   cursor: pointer;
   color: var(--text-muted);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -332,11 +335,13 @@ textarea {
 
 .mobile-nav {
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--surface);
-  padding: 12px 20px 18px;
+  padding: 12px 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  box-shadow: var(--shadow-md);
 }
 
 .mobile-nav[hidden] {
@@ -344,15 +349,26 @@ textarea {
 }
 
 .mobile-nav-link {
-  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
   font-weight: 500;
   color: var(--text-muted);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.mobile-nav-link:hover {
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
   background: var(--surface-subtle);
   color: var(--text);
+}
+
+.mobile-print-btn {
+  margin-top: 6px;
+  min-height: 44px;
 }
 
 /* Buttons */
@@ -367,6 +383,9 @@ textarea {
   font-size: 0.93rem;
   border: 1px solid transparent;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -707,6 +726,8 @@ textarea {
   gap: 10px;
   font-size: 0.89rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
+  min-width: 0;
   transition: color 0.2s ease;
 }
 
@@ -737,9 +758,11 @@ textarea {
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.pillar-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .pillar-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
 }
 
 .pillar-top {
@@ -936,10 +959,12 @@ textarea {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
 }
 
 .project-top {
@@ -978,12 +1003,16 @@ textarea {
 .project-tab {
   border: none;
   background: transparent;
-  padding: 5px 11px;
+  padding: 7px 14px;
+  min-height: 34px;
   border-radius: 6px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-soft);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -1011,8 +1040,17 @@ textarea {
 }
 
 .project-panel {
+  display: none;
   flex-grow: 1;
   margin-bottom: 22px;
+}
+
+.project-panel.is-active {
+  display: block;
+}
+
+.project-panel[hidden] {
+  display: none !important;
 }
 
 .project-highlights {
@@ -1317,13 +1355,13 @@ a.contact-value:hover {
 }
 
 /* Reveal Animation */
-.reveal {
+html.js-reveal .reveal {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-.reveal.is-visible {
+html.js-reveal .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1367,6 +1405,35 @@ a.contact-value:hover {
 }
 
 @media (max-width: 760px) {
+  .container {
+    width: min(1140px, calc(100% - 2rem));
+  }
+
+  .header-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    font-size: 0.98rem;
+  }
+
+  .brand-sub {
+    font-size: 0.66rem;
+  }
+
   .nav-desktop,
   .print-btn {
     display: none;
@@ -1376,12 +1443,126 @@ a.contact-value:hover {
     display: grid;
   }
 
-  .process-grid {
-    grid-template-columns: 1fr;
+  .section {
+    padding: 52px 0;
   }
 
-  .section {
-    padding: 64px 0;
+  .section-header,
+  .section-header-split {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero {
+    padding-top: 38px;
+    padding-bottom: 52px;
+  }
+
+  .hero-grid {
+    gap: 30px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 8.5vw, 3rem);
+  }
+
+  .hero-cta {
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .hero-metrics {
+    gap: 14px 24px;
+    padding-top: 20px;
+  }
+
+  .pillar-card,
+  .process-card,
+  .skill-card,
+  .project-card,
+  .edu-card,
+  .contact-form {
+    padding: 20px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .project-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .project-tabs {
+    width: 100%;
+    display: flex;
+  }
+
+  .project-tab {
+    flex: 1;
+    min-height: 42px;
+    font-size: 0.86rem;
+    text-align: center;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-cta > .btn,
+  .hero-social-group {
+    width: 100%;
+  }
+
+  .hero-social-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-social-group .btn {
+    width: 100%;
+  }
+
+  .profile-card-banner,
+  .profile-card-header,
+  .snapshot-list,
+  .snapshot-links {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .contact-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .contact-value {
+    font-size: 0.88rem;
+  }
+
+  .copy-btn {
+    min-height: 38px;
+    padding: 7px 12px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-sub {
+    display: none;
   }
 }
 
