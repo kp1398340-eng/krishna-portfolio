@@ -1,5 +1,6 @@
 (function () {
   const root = document.documentElement;
+  const scrollProgressEl = document.getElementById("scroll-progress");
   const themeToggle = document.getElementById("theme-toggle");
   const printBtn = document.getElementById("print-btn");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -11,6 +12,21 @@
   if (currentYearEl) {
     currentYearEl.textContent = String(new Date().getFullYear());
   }
+
+  // Scroll reading progress bar
+  function updateScrollProgress() {
+    if (!scrollProgressEl) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 0) {
+      scrollProgressEl.style.width = "0%";
+      return;
+    }
+    const percent = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+    scrollProgressEl.style.width = `${percent.toFixed(1)}%`;
+  }
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  updateScrollProgress();
 
   // Theme initialization & toggle
   const savedTheme = localStorage.getItem("portfolio-theme");
@@ -50,6 +66,31 @@
       });
     });
   }
+
+  // Project case study tabs (Highlights / Data Flow)
+  document.querySelectorAll(".project-card").forEach((card) => {
+    const tabs = card.querySelectorAll("[data-project-tab]");
+    const panels = card.querySelectorAll("[data-project-panel]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-project-tab");
+        if (!target) return;
+
+        tabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("is-active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+
+        panels.forEach((panel) => {
+          const isMatch = panel.getAttribute("data-project-panel") === target;
+          panel.hidden = !isMatch;
+          panel.classList.toggle("is-active", isMatch);
+        });
+      });
+    });
+  });
 
   // Toast helper
   let toastTimer;
